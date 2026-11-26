@@ -8,7 +8,6 @@ import dns from "node:dns";
 
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
-console.log("Better Auth Mongo URI loaded:", Boolean(process.env.MONGODB_URI));
 
 const mongoClient = new MongoClient(process.env.MONGODB_URI || "mongodb://localhost:27017/salonbook");
 const database = mongoClient.db(process.env.MONGODB_DB_NAME || undefined);
