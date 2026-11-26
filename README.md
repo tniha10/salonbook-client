@@ -2,8 +2,8 @@
 
 Next.js frontend for BeautyNest, an appointment booking platform for a hair and beauty salon.
 
-**Live demo:** `https://<your-client-domain>`  
-**Repository:** `https://github.com/<your-username>/salonbook-client`
+**Live demo:** [`https://<your-client-domain>` ](https://salonbook-client-silk.vercel.app/) 
+**Repository:** [`https://github.com/<your-username>/salonbook-client`](https://github.com/tniha10/salonbook-client)
 
 ## Features
 
