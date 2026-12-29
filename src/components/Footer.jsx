@@ -76,7 +76,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} BeautyNest. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} SalonBook. All rights reserved.</span>
           <span>Made for a relaxing, beautiful experience.</span>
         </div>
       </div>
