@@ -19,8 +19,8 @@ const displayFont = Sora({
 });
 
 export const metadata = {
-  title: "BeautyNest | Salon Appointment Booking",
-  description: "Explore salon services, request appointments and pay securely online at BeautyNest.",
+  title: "SalonBook | Salon Appointment Booking",
+  description: "Explore salon services, request appointments and pay securely online at SalonBook.",
 };
 
 export default function RootLayout({ children }) {

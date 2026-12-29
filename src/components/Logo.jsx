@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Logo({ href = "/" }) {
   return (
-    <Link href={href} className="logo" aria-label="BeautyNest home">
+    <Link href={href} className="logo" aria-label="SalonBook home">
       <svg className="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
         <circle className="logo-circle" cx="20" cy="20" r="18" />
         <g className="logo-petals">
@@ -13,7 +13,7 @@ export default function Logo({ href = "/" }) {
         </g>
         <circle className="logo-center" cx="20" cy="20" r="3" />
       </svg>
-      <span>BeautyNest</span>
+      <span>SalonBook</span>
     </Link>
   );
 }
