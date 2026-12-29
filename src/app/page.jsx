@@ -38,7 +38,7 @@ export default function HomePage() {
       <section className="hero" style={{ "--hero-image": `url("${HERO_IMAGE}")` }}>
         <div className="container hero-layout">
           <div className="hero-content">
-            <span className="eyebrow">Welcome to BeautyNest</span>
+            <span className="eyebrow">Welcome to SalonBook</span>
             <h1 className="hero-title">
               <span>Feel beautiful,</span>
               <span className="gradient-text">book beautifully.</span>
@@ -65,7 +65,7 @@ export default function HomePage() {
             <span className="hero-orb hero-orb-three" />
             <div className="hero-visual-frame" />
             <div className="hero-floating-card">
-              <span className="hero-floating-label">BeautyNest Studio</span>
+              <span className="hero-floating-label">SalonBook Studio</span>
               <strong>Your next look starts here.</strong>
               <span>Thoughtful care, beautifully booked.</span>
             </div>

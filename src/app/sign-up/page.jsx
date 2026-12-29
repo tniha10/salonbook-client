@@ -44,7 +44,7 @@ export default function SignUpPage() {
         return;
       }
 
-      toast("Your account is ready. Welcome to BeautyNest!");
+      toast("Your account is ready. Welcome to SalonBook!");
       router.push("/dashboard/customer");
       router.refresh();
     } catch (err) {
@@ -57,7 +57,7 @@ export default function SignUpPage() {
   return (
     <div className="auth-wrap">
       <div className="auth-card">
-        <span className="eyebrow">Join BeautyNest</span>
+        <span className="eyebrow">Join SalonBook</span>
         <h1>Create an account</h1>
         <p className="muted">Book appointments and keep everything in one place.</p>
 

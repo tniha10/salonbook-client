@@ -50,7 +50,7 @@ function SignInForm() {
       }
 
       const dashboard = data?.user?.role === "admin" ? "/dashboard/admin" : "/dashboard/customer";
-      toast("Welcome back to BeautyNest.");
+      toast("Welcome back to SalonBook.");
       router.push(safeRedirect(requestedRedirect, dashboard));
       router.refresh();
     } catch (err) {
