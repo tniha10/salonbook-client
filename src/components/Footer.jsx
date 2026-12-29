@@ -62,7 +62,7 @@ export default function Footer() {
             <ul className="footer-list">
               <li>House 12, Road 5, Sector 4, Uttara, Dhaka 1230, Bangladesh</li>
               <li><a href="tel:+8801712345678">+880 1712-345678</a></li>
-              <li><a href="mailto:hello@beautynest.com">hello@beautynest.com</a></li>
+              <li><a href="mailto:hello@salonbook.com">hello@salonbook.com</a></li>
             </ul>
           </div>
 
