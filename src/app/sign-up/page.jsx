@@ -15,6 +15,7 @@ export default function SignUpPage() {
   const [image, setImage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -48,9 +49,31 @@ export default function SignUpPage() {
       router.push("/dashboard/customer");
       router.refresh();
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Could not create the account.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function googleSignUp() {
+    setError("");
+
+    try {
+      setGoogleLoading(true);
+      const result = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: `${window.location.origin}/dashboard`,
+      });
+
+      if (result?.error) {
+        const message = result.error.message || "Could not start Google sign-up.";
+        setError(message);
+        toast(message, "error");
+        setGoogleLoading(false);
+      }
+    } catch (err) {
+      setError(err.message || "Could not start Google sign-up.");
+      setGoogleLoading(false);
     }
   }
 
@@ -106,10 +129,24 @@ export default function SignUpPage() {
               placeholder="https://..."
             />
           </div>
-          <button className="btn btn-primary" style={{ width: "100%" }} disabled={loading}>
+          <button
+            className="btn btn-primary"
+            style={{ width: "100%" }}
+            disabled={loading || googleLoading}
+          >
             {loading ? "Creating account..." : "Sign Up"}
           </button>
         </form>
+
+        <div className="divider">or</div>
+        <button
+          type="button"
+          className="btn google-button"
+          onClick={googleSignUp}
+          disabled={loading || googleLoading}
+        >
+          {googleLoading ? "Connecting to Google..." : "Continue with Google"}
+        </button>
 
         <p className="muted" style={{ marginTop: 20, marginBottom: 0 }}>
           Already registered? <Link href="/sign-in" className="btn-link">Sign in</Link>
