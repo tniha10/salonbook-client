@@ -1,6 +1,6 @@
-# BeautyNest Client
+# SalonBook Client
 
-Next.js frontend for BeautyNest, an appointment booking platform for a hair and beauty salon.
+Next.js frontend for SalonBook, an appointment booking platform for a hair and beauty salon.
 
 **Live demo:** [`https://<your-client-domain>` ](https://salonbook-client-silk.vercel.app/) 
 **Repository:** [`https://github.com/<your-username>/salonbook-client`](https://github.com/tniha10/salonbook-client)
@@ -22,7 +22,7 @@ Next.js frontend for BeautyNest, an appointment booking platform for a hair and 
 - Next.js 15 (App Router)
 - React 19
 - Better Auth with MongoDB adapter and JWT plugin
-- Plain CSS with the BeautyNest palette colors and intentional shades
+- Plain CSS with the SalonBook palette colors and intentional shades
 - Node.js 18.18 or later
 
 ## Project structure
