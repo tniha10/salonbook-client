@@ -5,7 +5,7 @@ import DashboardLayout from "@/components/DashboardLayout";
 import Loading from "@/components/Loading";
 import StatusBadge from "@/components/StatusBadge";
 import { apiRequest } from "@/lib/api";
-import { formatDateTime, formatPrice } from "@/lib/format";
+import { formatDate, formatDateTime, formatPrice } from "@/lib/format";
 
 export default function PaymentHistory() {
   const [transactions, setTransactions] = useState([]);
@@ -50,7 +50,7 @@ export default function PaymentHistory() {
                 {transactions.map((item) => (
                   <tr key={item.id}>
                     <td>{item.serviceName}</td>
-                    <td>{formatDateTime(item.appointmentDate)}</td>
+                    <td>{formatDate(item.appointmentDate)}</td>
                     <td>{formatPrice(item.amount)} {item.currency?.toUpperCase()}</td>
                     <td className="muted">{item.stripeSessionId.slice(-12)}</td>
                     <td><StatusBadge value={item.status} /></td>
