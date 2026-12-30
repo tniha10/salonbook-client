@@ -67,13 +67,20 @@ function SignInForm() {
       setGoogleLoading(true);
       const redirect = safeRedirect(requestedRedirect, "/dashboard");
 
-      await authClient.signIn.social({
+      const result = await authClient.signIn.social({
         provider: "google",
         callbackURL: `${window.location.origin}${redirect}`,
       });
+
+      if (result?.error) {
+        const message =
+          result.error.message || `Could not start Google sign-in (error ${result.error.status}).`;
+        setError(message);
+        toast(message, "error");
+        setGoogleLoading(false);
+      }
     } catch (err) {
       setError(err.message || "Could not start Google sign-in.");
-    } finally {
       setGoogleLoading(false);
     }
   }
