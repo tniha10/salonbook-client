@@ -2246,3 +2246,13 @@ textarea {
   overflow-wrap: anywhere;
   text-align: right;
 }
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stats-grid + * {
+  margin-top: 24px;
+}
