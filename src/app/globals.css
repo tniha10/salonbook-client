@@ -2235,3 +2235,14 @@ textarea {
     transform: none;
   }
 }
+
+/* Keep long values, such as Stripe session IDs, inside their card. */
+.detail-list span {
+  flex-shrink: 0;
+}
+
+.detail-list strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
