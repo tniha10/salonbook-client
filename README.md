@@ -2,8 +2,9 @@
 
 Next.js frontend for SalonBook, an appointment booking platform for a hair and beauty salon.
 
-**Live demo:** [`https://<your-client-domain>` ](https://salonbook-client-silk.vercel.app/) 
-**Repository:** [`https://github.com/<your-username>/salonbook-client`](https://github.com/tniha10/salonbook-client)
+- **Live website:** https://salonbook-client-silk.vercel.app/
+- **Client repository:** https://github.com/tniha10/salonbook-client
+- **Server repository:** https://github.com/tniha10/salonbook-server
 
 ## Features
 
