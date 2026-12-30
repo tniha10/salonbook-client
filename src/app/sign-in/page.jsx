@@ -18,6 +18,7 @@ function SignInForm() {
   const toast = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -110,13 +111,22 @@ function SignInForm() {
             <label htmlFor="password">Password</label>
             <input
               id="password"
-              type="password"
+              type={showPassword ? "text" : "password"}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Your password"
               required
             />
           </div>
+          <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
+            <input
+              type="checkbox"
+              style={{ width: "auto" }}
+              checked={showPassword}
+              onChange={(event) => setShowPassword(event.target.checked)}
+            />
+            Show password
+          </label>
           <button className="btn btn-primary" style={{ width: "100%" }} disabled={loading || googleLoading}>
             {loading ? "Signing in..." : "Sign In"}
           </button>
