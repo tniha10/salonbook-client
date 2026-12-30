@@ -11,11 +11,35 @@ import { TIME_SLOTS } from "@/lib/constants";
 import { formatPrice } from "@/lib/format";
 import useAuthGuard from "@/hooks/useAuthGuard";
 
+// The salon is in Dhaka, so dates and times are compared in Dhaka time.
+function salonNow() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Dhaka",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date());
+  const get = (type) => parts.find((part) => part.type === type).value;
+
+  return {
+    date: `${get("year")}-${get("month")}-${get("day")}`,
+    minutes: Number(get("hour")) * 60 + Number(get("minute")),
+  };
+}
+
 function today() {
-  const now = new Date();
-  return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
-    .toISOString()
-    .slice(0, 10);
+  return salonNow().date;
+}
+
+function hasPassed(date, slot) {
+  const [time, period] = slot.split(" ");
+  const [hour, minute] = time.split(":").map(Number);
+  const minutes = ((hour % 12) + (period === "PM" ? 12 : 0)) * 60 + minute;
+  const now = salonNow();
+  return date === now.date && minutes <= now.minutes;
 }
 
 export default function ServiceDetailsPage() {
@@ -141,7 +165,7 @@ export default function ServiceDetailsPage() {
                         >
                           <option value="">Choose a time</option>
                           {TIME_SLOTS.map((slot) => (
-                            <option key={slot} value={slot}>
+                            <option key={slot} value={slot} disabled={hasPassed(date, slot)}>
                               {slot}
                             </option>
                           ))}
