@@ -5,7 +5,7 @@ import { apiRequest } from "@/lib/api";
 import Loading from "./Loading";
 import { useToast } from "./ToastProvider";
 
-const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 
 function readAsDataUrl(file) {
   return new Promise((resolve, reject) => {
@@ -35,7 +35,7 @@ export default function ImageUpload({ value, onChange, label = "Service image" }
     }
 
     if (file.size > MAX_IMAGE_BYTES) {
-      toast("Image must be smaller than 4 MB.", "error");
+      toast("Image must be smaller than 3 MB.", "error");
       input.value = "";
       return;
     }
@@ -67,7 +67,7 @@ export default function ImageUpload({ value, onChange, label = "Service image" }
         onChange={handleFile}
         disabled={uploading}
       />
-      <span className="hint">Images are hosted with ImgBB. Maximum size is 4 MB.</span>
+      <span className="hint">Images are hosted with ImgBB. Maximum size is 3 MB.</span>
       {uploading && <Loading text="Uploading image..." />}
       {value && <img src={value} alt="Preview" className="table-thumb" style={{ width: 90, height: 90 }} />}
     </div>
