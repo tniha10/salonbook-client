@@ -1,5 +1,7 @@
 # SalonBook Client
 
+[![How it works](https://www.gitskins.com/api/badge/diagram?repo=tniha10/salonbook-client)](https://www.gitskins.com/tniha10/salonbook-client)
+
 Next.js frontend for SalonBook, an appointment booking platform for a hair and beauty salon.
 
 - **Live website:** https://salonbook-client-silk.vercel.app/
